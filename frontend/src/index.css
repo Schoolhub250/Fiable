@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --primary: 15 23 42; /* Slate 900 */
+    --primary-foreground: 248 250 252; /* Slate 50 */
+    --accent: 79 70 229; /* Indigo 600 */
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-xl;
+  }
+  
+  .btn-primary {
+    @apply bg-slate-900 text-white px-4 py-2.5 rounded-xl font-medium transition-all hover:bg-slate-800 active:scale-[0.98] disabled:opacity-50;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none transition-all focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10;
+  }
+
+  .table-container {
+    @apply overflow-x-auto -mx-4 sm:mx-0;
+  }
+}
