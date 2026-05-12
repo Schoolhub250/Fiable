@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../api";
 
-const baseURL = "http://localhost:5000/api";
 
-export default function Employee({ token }) {
+export default function Employee({token}) {
   const [employees, setEmployees] = useState([]);
   const [departments, setDepartments] = useState([]);
   const [searchQuery, setSearchQuery] = useState("");
@@ -33,7 +32,7 @@ export default function Employee({ token }) {
   const fetchEmployees = async () => {
     try {
       setLoading(true);
-      const response = await axios.get(`${baseURL}/getEmployee`, config);
+      const response = await api.get(`/getEmployee`);
       setEmployees(response.data);
     } catch (error) {
       showMessage("Unable to load employees.", "error");
@@ -44,7 +43,7 @@ export default function Employee({ token }) {
 
   const fetchDepartments = async () => {
     try {
-      const response = await axios.get(`${baseURL}/getDepartment`, config);
+      const response = await api.get(`/getDepartment`);
       setDepartments(response.data);
     } catch (error) {
       console.error("Failed to load departments");
@@ -109,10 +108,10 @@ export default function Employee({ token }) {
     try {
       setLoading(true);
       if (editingEmployee) {
-        await axios.put(`${baseURL}/updateEmployee/${editingEmployee._id}`, formValues, config);
+        await api.put(`/updateEmployee/${editingEmployee._id}`, formValues);
         showMessage("Employee updated successfully.", "success");
       } else {
-        await axios.post(`${baseURL}/createEmployee`, formValues, config);
+        await api.post(`/createEmployee`, formValues);
         showMessage("Employee created successfully.", "success");
       }
       resetForm();
@@ -144,7 +143,7 @@ export default function Employee({ token }) {
   const handleDelete = async (id) => {
     if (!window.confirm("Are you sure you want to remove this employee?")) return;
     try {
-      await axios.delete(`${baseURL}/deleteEmployee/${id}`, config);
+      await api.delete(`/deleteEmployee/${id}`);
       showMessage("Employee removed.", "success");
       fetchEmployees();
     } catch (error) {

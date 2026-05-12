@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../api";
 
 const baseURL = "http://localhost:5000/api";
 
@@ -21,9 +21,9 @@ export default function Home({ user }) {
         setLoading(true);
         const config = { headers: { Authorization: `Bearer ${token}` } };
         const [departmentsRes, employeesRes, salariesRes] = await Promise.all([
-          axios.get(`${baseURL}/getDepartment`, config),
-          axios.get(`${baseURL}/getEmployee`, config),
-          axios.get(`${baseURL}/getSalaries`, config),
+          api.get(`/getDepartment`),
+          api.get(`/getEmployee`),
+          api.get(`/getSalaries`),
         ]);
 
         setCounts({

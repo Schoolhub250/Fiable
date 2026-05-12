@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../api";
 
 const baseURL = "http://localhost:5000/api";
 
@@ -24,7 +24,7 @@ export default function Department({ token }) {
   const fetchDepartments = async () => {
     try {
       setLoading(true);
-      const response = await axios.get(`${baseURL}/getDepartment`, config);
+      const response = await api.get(`/getDepartment`);
       setDepartments(response.data);
     } catch (error) {
       showMessage("Failed to load departments.", "error");
@@ -69,10 +69,10 @@ export default function Department({ token }) {
 
 
       if (editingDepartment) {
-        await axios.put(`${baseURL}/updateDepartment/${editingDepartment._id}`, payload, config);
+        await api.put(`/updateDepartment/${editingDepartment._id}`, payload);
         showMessage("Department updated successfully.", "success");
       } else {
-        await axios.post(`${baseURL}/createDepartment`, payload, config);
+        await api.post(`/createDepartment`, payload);
         showMessage("Department created successfully.", "success");
       }
       resetForm();
@@ -96,7 +96,7 @@ export default function Department({ token }) {
   const handleDelete = async (id) => {
     if (!window.confirm("Are you sure you want to delete this department?")) return;
     try {
-      await axios.delete(`${baseURL}/deleteDepartment/${id}`, config);
+      await api.delete(`/deleteDepartment/${id}`);
       showMessage("Department deleted.", "success");
       fetchDepartments();
     } catch (err) {

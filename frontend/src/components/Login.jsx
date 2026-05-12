@@ -1,5 +1,5 @@
 import { useState } from "react";
-import axios from "axios";
+import api from "../api";
 
 const API_BASE = "http://localhost:5000/api";
 
@@ -14,7 +14,7 @@ export default function Login({ onAuthenticated, onShowSignup }) {
     setLoading(true);
     setError("");
     try {
-      const response = await axios.post(`${API_BASE}/login`, { username, password });
+      const response = await api.post(`/login`, { username, password });
       const { token, user } = response.data;
       onAuthenticated(token, user);
     } catch (err) {

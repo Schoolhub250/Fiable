@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../api";
 
 const baseURL = "http://localhost:5000/api";
 
@@ -24,9 +24,9 @@ export default function Report({ token }) {
     try {
       setLoading(true);
       const [departmentRes, employeeRes, salaryRes] = await Promise.all([
-        axios.get(`${baseURL}/getDepartment`, config),
-        axios.get(`${baseURL}/getEmployee`, config),
-        axios.get(`${baseURL}/getSalaries`, config),
+        api.get(`/getDepartment`),
+        api.get(`/getEmployee`),
+        api.get(`/getSalaries`),
       ]);
 
       setAllDepartments(departmentRes.data);

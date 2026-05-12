@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../api";
 
-const baseURL = "http://localhost:5000/api";
 
 export default function Salaries({ token }) {
   const [employees, setEmployees] = useState([]);
@@ -33,7 +32,7 @@ export default function Salaries({ token }) {
 
   const fetchEmployees = async () => {
     try {
-      const response = await axios.get(`${baseURL}/getEmployee`, config);
+      const response = await api.get(`/getEmployee`);
       setEmployees(response.data);
     } catch (error) {
       showMessage("Failed to load employee list.", "error");
@@ -43,7 +42,7 @@ export default function Salaries({ token }) {
   const fetchSalaries = async () => {
     try {
       setLoading(true);
-      const response = await axios.get(`${baseURL}/getSalaries`, config);
+      const response = await api.get(`/getSalaries`);
       setSalaries(response.data);
     } catch (error) {
       showMessage("Failed to load salaries.", "error");
@@ -100,10 +99,10 @@ export default function Salaries({ token }) {
       };
 
       if (editingSalary) {
-        await axios.put(`${baseURL}/updateSalary/${editingSalary._id}`, payload, config);
+        await api.put(`/updateSalary/${editingSalary._id}`, payload);
         showMessage("Salary record updated successfully.", "success");
       } else {
-        await axios.post(`${baseURL}/createSalary`, payload, config);
+        await api.post(`/createSalary`, payload);
         showMessage("Salary record saved successfully.", "success");
       }
       resetForm();
@@ -128,7 +127,7 @@ export default function Salaries({ token }) {
   const handleDelete = async (id) => {
     if (!window.confirm("Delete this salary record?")) return;
     try {
-      await axios.delete(`${baseURL}/deleteSalary/${id}`, config);
+      await api.delete(`/deleteSalary/${id}`);
       showMessage("Salary record deleted.", "success");
       fetchSalaries();
     } catch (err) {
@@ -144,13 +143,6 @@ export default function Salaries({ token }) {
       s.month.toLowerCase().includes(searchQuery.toLowerCase())
     );
   });
-
-  // If a month is selected, include employees who haven't been paid for that month
-  const combinedSalaries = month
-// Remove duplicate combinedSalaries definition; keep the one after unpaidEmployees.
-// Use combinedSalaries for rendering the salary table.
-
-// Adjusted rendering below:
 
 
   const handleEmployeeChange = (e) => {
@@ -321,7 +313,7 @@ export default function Salaries({ token }) {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 bg-white/50">
-                  {combinedSalaries.map((s) => (
+                  {filteredSalaries.map((s) => (
                     <tr key={s._id} className="group hover:bg-slate-50/80 transition-colors">
                       <td className="px-6 py-4">
                         <div className="text-sm font-bold text-slate-900">{s.emplooyeNumber?.firstName} {s.emplooyeNumber?.lastName}</div>

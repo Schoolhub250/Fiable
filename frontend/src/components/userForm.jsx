@@ -1,7 +1,5 @@
 import { useState } from "react";
-import axios from "axios";
-
-const API_BASE = "http://localhost:5000/api";
+import api from "../api";
 
 export default function UserForm({ onAuthenticated, onShowLogin }) {
   const [username, setUsername] = useState("");
@@ -14,7 +12,7 @@ export default function UserForm({ onAuthenticated, onShowLogin }) {
     setLoading(true);
     setError("");
     try {
-      const res = await axios.post(`${API_BASE}/createUser`, { username, password });
+      const res = await api.post(`/createUser`, { username, password });
       const { token, user } = res.data;
       if (token) {
         onAuthenticated(token, user);
